@@ -68,7 +68,8 @@
         "sap.ui.comp": {},
         "sap.ui.generic.app": {},
         "sap.ui.table": {},
-        "sap.ushell": {}
+        "sap.ushell": {},
+        "sap.ndc": {}
       }
     },
     "contentDensities": {
@@ -105,10 +106,10 @@
         "controlId": "app",
         "clearControlAggregation": false,
         "files": [
-					"view/BarcodeScannerButton.view.xml",
-					"controller/BarcodeScannerButton.controller.js",
-					"manifest.json"
-				]
+          "view/BarcodeScannerButton.view.xml",
+          "controller/BarcodeScannerButton.controller.js",
+          "manifest.json"
+        ]
       },
       "routes": [
         {

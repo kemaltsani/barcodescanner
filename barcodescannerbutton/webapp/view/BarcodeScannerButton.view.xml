@@ -1,19 +1,21 @@
 <mvc:View controllerName="barcodescannerbutton.controller.BarcodeScannerButton"
-        xmlns:ndc="sap.ndc"
-        xmlns:mvc="sap.ui.core.mvc"
-        xmlns="sap.m">
-
-    <VBox id="_IDGenVBox1" class="sapUiSmallMargin">
-		<ndc:BarcodeScannerButton
-			id="sampleBarcodeScannerButton"
-			scanSuccess="onScanSuccess"
-			scanFail="onScanError"
-			inputLiveUpdate="onScanLiveupdate"
-			dialogTitle="Barcode Scanner"
-		/>
-		<HBox id="_IDGenHBox1" class="sapUiTinyMarginTop">
-			<Label id="_IDGenLabel1" text="Scan Result:"/>
-			<Text id="sampleBarcodeScannerResult" text="" class="sapUiTinyMarginBegin"/>
-		</HBox>
-	</VBox>                
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:ndc="sap.ndc"
+	xmlns="sap.m">
+	<Page id="page" title="{i18n>title}">
+		<content>
+			<VBox id="scanBox" class="sapUiSmallMargin">
+				<ndc:BarcodeScannerButton
+					id="scanButton"
+					scanSuccess=".onScanSuccess"
+					scanFail=".onScanError"
+					inputLiveUpdate=".onScanLiveUpdate"
+					dialogTitle="{i18n>scannerDialogTitle}"/>
+				<HBox id="scanResultBox" class="sapUiTinyMarginTop" alignItems="Center">
+					<Label id="scanResultLabel" text="{i18n>scanResultLabel}" labelFor="scanResult"/>
+					<Text id="scanResult" class="sapUiTinyMarginBegin"/>
+				</HBox>
+			</VBox>
+		</content>
+	</Page>
 </mvc:View>

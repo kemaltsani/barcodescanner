@@ -1,68 +1,46 @@
 sap.ui.define([
-	"sap/ui/core/Element",
 	"sap/ui/core/mvc/Controller",
 	"sap/m/MessageToast"
-],
-    /**
-     * @param {typeof sap.ui.core.mvc.Controller} Controller
-     */
-	function(Element, Controller, MessageToast) {
-        "use strict";
+], function (Controller, MessageToast) {
+	"use strict";
 
-        var prefixId;
-		var oScanResultText;
+	return Controller.extend("barcodescannerbutton.controller.BarcodeScannerButton", {
 
-        return Controller.extend("barcodescannerbutton.controller.BarcodeScannerButton", {
-			onInit: function () {
-				prefixId = this.createId();
-				if (prefixId){
-					prefixId = prefixId.split("--")[0] + "--";
-				} else {
-					prefixId = "";
-				}
-				// oScanResultText = Element.getElementById(prefixId + 'sampleBarcodeScannerResult');
-				// oScanResultText = this.ownerDocument.getElementById(prefixId + 'sampleBarcodeScannerResult');
-				oScanResultText = this.getView().byId('sampleBarcodeScannerResult');
-			},
+		onInit: function () {
+			this._oResultText = this.byId("scanResult");
 
-			onScanSuccess: function(oEvent) {
-				// // prefixId = this.createId();
-				// // if (prefixId){
-				// // 	prefixId = prefixId.split("--")[0] + "--";
-				// // } else {
-				// 	prefixId = "";
-				// // }
-				// // oScanResultText = Element.getElementById(prefixId + 'sampleBarcodeScannerResult');
-				// oScanResultText = Element.getElementById('sampleBarcodeScannerResult');				
+			// Clear the previous result as soon as the scan button is pressed.
+			// attachBrowserEvent is registered once and survives re-rendering.
+			this.byId("scanButton").attachBrowserEvent("click", function () {
+				this._oResultText.setText("");
+			}, this);
+		},
 
-				if (oEvent.getParameter("cancelled")) {
-					MessageToast.show("Scan cancelled", { duration:1000 });
-				} else {
-					if (oEvent.getParameter("text")) {
-						oScanResultText.setText(oEvent.getParameter("text"));
-					} else {
-						oScanResultText.setText('');
-					}
-				}
-			},
-
-			onScanError: function(oEvent) {
-				MessageToast.show("Scan failed: " + oEvent, { duration:1000 });
-			},
-
-			onScanLiveupdate: function(oEvent) {
-				// User can implement the validation about inputting value
-			},
-
-			onAfterRendering: function() {
-				// Reset the scan result
-//				var oScanButton = Element.getElementById(prefixId + 'sampleBarcodeScannerButton');
-				var oScanButton = this.getView().byId('sampleBarcodeScannerResult');
-				if (oScanButton) {
-					$(oScanButton.getDomRef()).on("click", function(){
-						oScanResultText.setText('');
-					});
-				}
+		/**
+		 * Called when the scanner returns. The event also fires when the user cancels the dialog.
+		 * @param {sap.ui.base.Event} oEvent scanSuccess event of sap.ndc.BarcodeScannerButton
+		 */
+		onScanSuccess: function (oEvent) {
+			if (oEvent.getParameter("cancelled")) {
+				MessageToast.show(this._getText("scanCancelled"), { duration: 1000 });
+				return;
 			}
-        });
-    });
+			this._oResultText.setText(oEvent.getParameter("text") || "");
+		},
+
+		onScanError: function () {
+			MessageToast.show(this._getText("scanFailed"), { duration: 1000 });
+		},
+
+		/**
+		 * Called while the user types a code manually in the scanner dialog.
+		 * Add input validation here if needed.
+		 */
+		onScanLiveUpdate: function () {
+		},
+
+		_getText: function (sKey) {
+			return this.getOwnerComponent().getModel("i18n").getResourceBundle().getText(sKey);
+		}
+	});
+});
