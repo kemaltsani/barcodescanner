@@ -1,6 +1,6 @@
 _schema-version: "3.2"
 ID: FioriDemo
-description: Fiori elements app
+description: Barcode Scanner (SAPUI5)
 version: 0.0.1
 modules:
 - name: FioriDemo-dest-content
@@ -33,11 +33,35 @@ modules:
         existing_destinations_policy: update
   build-parameters:
     no-source: true
+- name: FioriDemo-app-content
+  type: com.sap.application.content
+  path: .
+  requires:
+  - name: FioriDemo-repo-host
+    parameters:
+      content-target: true
+  build-parameters:
+    build-result: resources
+    requires:
+    - artifacts:
+      - barcodescannerbutton.zip
+      name: barcodescannerbutton
+      target-path: resources/
+- name: barcodescannerbutton
+  type: html5
+  path: barcodescannerbutton
+  build-parameters:
+    build-result: dist
+    builder: custom
+    commands:
+    - npm install
+    - npm run build:cf
+    supported-platforms: []
 resources:
 - name: FioriDemo-uaa
   type: org.cloudfoundry.managed-service
   parameters:
-    path: ./xs-security.json  
+    path: ./xs-security.json
     service: xsuaa
     service-name: FioriDemo-xsuaa-srv
     service-plan: application
