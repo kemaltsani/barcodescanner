@@ -1,0 +1,7 @@
+The scanner view and controller in barcodescannerbutton/webapp are adapted from the
+SAPUI5 SDK sample for sap.ndc.BarcodeScannerButton (https://ui5.sap.com),
+Copyright SAP SE or an SAP affiliate company. The terms of the SAPUI5 SDK apply to that
+sample code; the MIT License in LICENSE covers the other code in this repository.
+
+The project scaffolding was generated with the SAP Fiori application generator.
+SAPUI5 itself is not included in this repository and is subject to its own license terms.

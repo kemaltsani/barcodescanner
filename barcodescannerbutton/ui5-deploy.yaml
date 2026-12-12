@@ -14,11 +14,11 @@ builder:
       configuration:
         target:
           destination: Dev
-          url: http://s4hana:44300
+          url: https://your-sap-host:44300
         app:
           name: ZBARCODESCANNER
           description: Barcode Scanner
-          package: ZPERTAMEDIKA
-          transport: D88K900244
+          package: $TMP
+          transport: ''
         exclude:
           - /test/

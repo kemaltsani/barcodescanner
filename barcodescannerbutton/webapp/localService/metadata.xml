@@ -16,8 +16,8 @@
                 <EntitySet Name="ZTESTSet" EntityType="ZTEST2_SRV.ZTEST" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
             </EntityContainer>
             <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
-            <atom:link rel="self" href="https://s4hana:44300/sap/opu/odata/sap/ZTEST2_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
-            <atom:link rel="latest-version" href="https://s4hana:44300/sap/opu/odata/sap/ZTEST2_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="self" href="https://your-sap-host:44300/sap/opu/odata/sap/ZTEST2_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="https://your-sap-host:44300/sap/opu/odata/sap/ZTEST2_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
         </Schema>
     </edmx:DataServices>
 </edmx:Edmx>
